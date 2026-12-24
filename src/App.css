@@ -1,0 +1,316 @@
+.game {
+  min-height: 100dvh;
+  background: #f4f1e5;
+  color: #455a36;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.05);
+  translate: 0 -2px;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 전체 화면 버튼 */
+
+.fullscreen-button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 20;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #ffffffdd;
+  color: #455a36;
+  font-weight: bold;
+}
+
+/* 메인 화면 */
+
+.main-screen {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: #263622;
+}
+
+.thumbnail-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.main-content {
+  position: absolute;
+  bottom: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  text-align: center;
+}
+
+.main-content h1 {
+  font-size: clamp(30px, 5vw, 64px);
+  color: white;
+  text-shadow: 0 3px 12px #0008;
+}
+
+/* 공통 버튼 */
+
+.primary-button {
+  padding: 16px 36px;
+  border: 0;
+  border-radius: 30px;
+  background: #729a4c;
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  box-shadow: 0 5px 0 #527434;
+}
+
+.secondary-button {
+  padding: 13px 25px;
+  border: 2px solid #a1b889;
+  border-radius: 25px;
+  background: #fffdf4;
+  color: #526d3c;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* 참가자 입력 화면 */
+
+.input-screen {
+  min-height: 100dvh;
+  padding: 80px 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(#e1edc9, #f6efdc);
+}
+
+.input-card {
+  width: 100%;
+  max-width: 560px;
+  padding: 32px;
+  border-radius: 30px;
+  background: #fffdf5;
+  border: 4px solid #d5dfbc;
+  box-shadow: 0 12px 35px #53683a22;
+}
+
+.input-card h1 {
+  margin: 0;
+  font-size: 36px;
+}
+
+.input-card p {
+  color: #768467;
+}
+
+.input-card textarea {
+  width: 100%;
+  height: 250px;
+  padding: 20px;
+  border: 2px solid #c8d5b1;
+  border-radius: 18px;
+  background: #f8f9f0;
+  font-size: 18px;
+  line-height: 1.7;
+  resize: vertical;
+  outline-color: #729a4c;
+  color: #455a36;
+}
+
+.input-information {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.input-information button {
+  background: transparent;
+  border: 0;
+  color: #698a48;
+}
+
+.video-options {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.video-options button {
+  flex: 1;
+  padding: 14px;
+  border: 2px solid #d5dfbc;
+  border-radius: 14px;
+  background: #f7f8ee;
+  color: #526d3c;
+  font-weight: 600;
+}
+
+.video-options button.active {
+  background: #729a4c;
+  border-color: #729a4c;
+  color: white;
+}
+
+.input-card > .primary-button,
+.input-card > .secondary-button {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.error {
+  color: #d45043 !important;
+}
+
+/* 추첨 영상 화면 */
+
+.drawing-screen {
+  min-height: 100dvh;
+  padding: 65px 20px 25px;
+  background: #202d1d;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.video-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1050px;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.drawing-video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 영상 위 당첨자 이름 합성 */
+
+.winner-name {
+  position: absolute;
+  max-width: 55%;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-weight: 900;
+  color: #455a36;
+  text-shadow: 0 2px 4px #ffffffaa;
+  pointer-events: none;
+  animation: winner-reveal 1.2s ease-out both;
+}
+
+@keyframes winner-reveal {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* 당첨 결과 */
+
+.result-controls {
+  text-align: center;
+  color: #fffdf4;
+}
+
+.result-controls h2 {
+  font-size: 30px;
+  margin: 5px 0 20px;
+}
+
+.result-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 모바일 및 작은 화면 대응 */
+
+@media (max-width: 600px) {
+  .input-card {
+    padding: 20px;
+  }
+
+  .primary-button {
+    font-size: 17px;
+  }
+
+  .drawing-screen {
+    padding-inline: 10px;
+  }
+}
+
+/* ========================================
+   슬롯머신 애니메이션
+======================================== */
+
+.slot-machine {
+  position: absolute;
+  z-index: 5;
+  width: 55%;
+  height: 1.4em;
+  overflow: hidden;
+
+  color: #455a36;
+  font-weight: 900;
+  text-align: center;
+  text-shadow: 0 2px 4px #ffffffaa;
+
+  pointer-events: none;
+}
+
+.slot-name {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  white-space: nowrap;
+
+  animation-name: slot-slide;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+@keyframes slot-slide {
+  from {
+    transform: translateY(100%);
+    opacity: 0.4;
+    filter: blur(2px);
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
