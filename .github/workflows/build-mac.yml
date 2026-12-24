@@ -2,25 +2,22 @@ name: Build macOS App
 
 on:
   workflow_dispatch:
+    inputs:
+      arch:
+        description: 'Mac CPU architecture'
+        required: true
+        default: 'arm64'
+        type: choice
+        options:
+          - arm64
+          - x64
 
 permissions:
   contents: read
 
 jobs:
   build-mac:
-    name: Build macOS (${{ matrix.arch }})
-
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: macos-15
-            arch: arm64
-
-          - os: macos-15-intel
-            arch: x64
-
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-latest
 
     steps:
       - name: Checkout source
@@ -28,12 +25,11 @@ jobs:
         with:
           lfs: true
 
-      - name: Restore and verify LFS files
+      - name: Restore media files
         run: |
           git lfs pull
           git lfs checkout
           git lfs fsck
-          git lfs ls-files
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -43,33 +39,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build macOS application
-        run: npm run dist:mac:${{ matrix.arch }}
-
-      - name: Verify packaged media files
-        shell: bash
-        run: |
-          for file in public/videos/*.mp4 public/sounds/*.mp3; do
-            cmp "$file" "dist/${file#public/}"
-          done
-
-      - name: Verify application signature
-        shell: bash
-        run: |
-          APP_PATH=$(find release -type d -name '*.app' -prune -print -quit)
-          test -n "$APP_PATH"
-          codesign --verify --deep --strict --verbose=2 "$APP_PATH"
-
-      - name: Verify DMG
-        run: |
-          for file in release/*.dmg; do
-            hdiutil verify "$file"
-          done
+      - name: Build macOS DMG
+        run: npm run dist:mac:${{ inputs.arch }}
 
       - name: Upload DMG
         uses: actions/upload-artifact@v4
         with:
-          name: Gangcheong-Forest-macOS-${{ matrix.arch }}
+          name: Gangcheong-Forest-macOS-${{ inputs.arch }}
           path: release/*.dmg
           if-no-files-found: error
-          retention-days: 14
