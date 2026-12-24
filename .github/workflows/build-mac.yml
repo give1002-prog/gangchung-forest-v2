@@ -36,8 +36,45 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build DMG
-        run: npm run dist:mac:${{ inputs.arch }}
+      - name: Build React
+        run: npm run build
+
+      - name: Build macOS App
+        run: >
+          npx --no-install electron-builder
+          --config electron-builder.json
+          --mac --dir
+          --${{ inputs.arch }}
+          --publish never
+
+      - name: Create DMG using hdiutil
+        shell: bash
+        run: |
+          set -e
+
+          APP_PATH=$(find release -type d -name '*.app' -prune -print -quit)
+
+          if [ -z "$APP_PATH" ]; then
+            echo "Application not found"
+            exit 1
+          fi
+
+          STAGING=$(mktemp -d "${RUNNER_TEMP}/gangchung-dmg.XXXXXX")
+
+          ditto "$APP_PATH" "$STAGING/$(basename "$APP_PATH")"
+
+          ln -s /Applications "$STAGING/Applications"
+
+          VERSION=$(node -p "require('./package.json').version")
+
+          DMG_PATH="release/Gangcheong-Forest-${VERSION}-${{ inputs.arch }}.dmg"
+
+          hdiutil create \
+            -volname "Gangcheong Forest" \
+            -srcfolder "$STAGING" \
+            -fs HFS+ \
+            -format UDZO \
+            "$DMG_PATH"
 
       - name: Upload DMG
         uses: actions/upload-artifact@v4
