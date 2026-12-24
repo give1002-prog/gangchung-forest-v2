@@ -3,6 +3,8 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "main": "electron/main.cjs",
+  "description": "모여봐요 강청의 숲 무뽑기 게임",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -10,7 +12,8 @@
     "preview": "vite preview",
     "desktop": "npm run build && electron .",
     "dist:win": "npm run build && electron-builder --config electron-builder.json --win portable --x64 --publish never",
-    "dist:mac": "npm run build && electron-builder --config electron-builder.json --mac --universal --publish never"
+    "dist:mac:arm64": "npm run build && electron-builder --config electron-builder.json --mac dmg --arm64 --publish never",
+    "dist:mac:x64": "npm run build && electron-builder --config electron-builder.json --mac dmg --x64 --publish never"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.4",
@@ -34,7 +37,5 @@
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0",
     "vite": "^8.4.3"
-  },
-  "main": "electron/main.cjs",
-  "description": "모여봐요 강청의 숲 무뽑기 게임"
+  }
 }

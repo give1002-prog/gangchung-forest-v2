@@ -1,7 +1,7 @@
 {
   "appId": "com.gangcheong.radishgame",
   "productName": "모여봐요 강청의 숲",
-  "artifactName": "Gangcheong-Forest-${version}.${ext}",
+  "artifactName": "Gangcheong-Forest-${version}-${arch}.${ext}",
   "directories": {
     "output": "release"
   },
@@ -16,6 +16,9 @@
   },
   "mac": {
     "target": "dmg",
-    "category": "public.app-category.games"
+    "category": "public.app-category.games",
+    "identity": "-",
+    "hardenedRuntime": false,
+    "notarize": false
   }
 }

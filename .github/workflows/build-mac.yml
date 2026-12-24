@@ -8,16 +8,35 @@ permissions:
 
 jobs:
   build-mac:
-    runs-on: macos-latest
+    name: Build macOS (${{ matrix.arch }})
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            arch: arm64
+
+          - os: macos-15-intel
+            arch: x64
+
+    runs-on: ${{ matrix.os }}
 
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           lfs: true
 
+      - name: Restore and verify LFS files
+        run: |
+          git lfs pull
+          git lfs checkout
+          git lfs fsck
+          git lfs ls-files
+
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '24'
 
@@ -25,11 +44,32 @@ jobs:
         run: npm ci
 
       - name: Build macOS application
-        run: npm run dist:mac
+        run: npm run dist:mac:${{ matrix.arch }}
+
+      - name: Verify packaged media files
+        shell: bash
+        run: |
+          for file in public/videos/*.mp4 public/sounds/*.mp3; do
+            cmp "$file" "dist/${file#public/}"
+          done
+
+      - name: Verify application signature
+        shell: bash
+        run: |
+          APP_PATH=$(find release -type d -name '*.app' -prune -print -quit)
+          test -n "$APP_PATH"
+          codesign --verify --deep --strict --verbose=2 "$APP_PATH"
+
+      - name: Verify DMG
+        run: |
+          for file in release/*.dmg; do
+            hdiutil verify "$file"
+          done
 
       - name: Upload DMG
         uses: actions/upload-artifact@v4
         with:
-          name: Gangcheong-Forest-macOS
+          name: Gangcheong-Forest-macOS-${{ matrix.arch }}
           path: release/*.dmg
           if-no-files-found: error
+          retention-days: 14
